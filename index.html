@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promptku Affiliate - Pembuat Prompt AI Afiliasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- PWA Web App Meta Tags -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Promptku Affiliate">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+        .dark .glass-panel { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div id="app-logo-container" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 overflow-hidden">
+                <i id="app-logo-icon" class="fa-solid font-bold text-xl fa-wand-magic-sparkles"></i>
+                <img id="app-logo-img" src="" alt="Logo" class="hidden w-full h-full object-cover">
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 id="app-title-display" class="text-lg font-bold bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                        Promptku Affiliate
+                    </h1>
+                    <span id="badge-user-status" class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">GRATIS</span>
+                </div>
+                <p id="app-subtitle-display" class="text-xs text-slate-500 dark:text-slate-400">Generator Prompt AI Pembuat Konten Afiliasi High-Conversion</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Install App Button (PWA) -->
+            <button id="btn-pwa-install" onclick="installPwaApp()" class="hidden flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition shadow-md animate-bounce">
+                <i class="fa-solid fa-download"></i>
+                <span>Instal App</span>
+            </button>
+
+            <!-- Upgrade / Pro Status Badge & Modal Trigger -->
+            <button id="btn-upgrade-pro" onclick="openPricingModal()" class="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold transition shadow-md shadow-amber-500/20">
+                <i class="fa-solid fa-crown"></i>
+                <span id="label-pro-btn">Upgrade PRO</span>
+            </button>
+
+            <button id="btn-library" onclick="openLibraryModal()" class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">
+                <i class="fa-solid fa-book-bookmark text-brand-500"></i>
+                <span class="hidden sm:inline">Pustaka Preset</span>
+            </button>
+            <button id="btn-history" onclick="openSavedModal()" class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">
+                <i class="fa-solid fa-heart text-red-500"></i>
+                <span class="hidden sm:inline">Tersimpan</span>
+            </button>
+            <!-- Protected Admin / Seller Settings Toggle -->
+            <button onclick="openSellerAdminModal()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Pengaturan Pemilik (Protected)">
+                <i class="fa-solid fa-lock text-slate-500 hover:text-brand-500"></i>
+            </button>
+            <button id="btn-toggle-dark" onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+                <i id="dark-icon" class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Usage Credits Banner for Free Users -->
+    <div id="credit-limit-bar" class="bg-indigo-50 dark:bg-indigo-950/60 border-b border-indigo-100 dark:border-indigo-900/50 px-4 py-2 text-xs flex items-center justify-between text-indigo-900 dark:text-indigo-200">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-circle-info text-brand-500"></i>
+            <span>Sisa Kuota Prompt Harian Anda: <strong id="credit-count-display">5/5</strong> Generasi</span>
+        </div>
+        <button onclick="openPricingModal()" class="font-bold underline hover:text-brand-600">Buka Akses Tanpa Batas (PRO) &rarr;</button>
+    </div>
+
+    <!-- Main Workspace Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT PANEL: Inputs & Parameters (Col 5) -->
+        <section class="lg:col-span-5 bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between custom-scrollbar overflow-y-auto max-h-[88vh]">
+            <div class="space-y-5">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3 flex justify-between items-center">
+                    <div>
+                        <h2 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-brand-500"></i> Pengaturan Prompt
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Atur parameter produk & target promosi Anda</p>
+                    </div>
+                    <button onclick="resetForm()" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Template Category Selection -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                        Jenis Konten Afiliasi
+                    </label>
+                    <select id="input-category" onchange="onCategoryChange()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="tiktok_script">📱 Skrip Video Short / TikTok / Reels</option>
+                        <option value="product_review">⭐ Article Review & Unboxing Lengkap</option>
+                        <option value="social_ad">📣 Copywriting Iklan & Postingan Medsos</option>
+                        <option value="email_sequence">✉️ Email Sales & Broadcaster WhatsApp</option>
+                        <option value="comparison">⚔️ Perbandingan Produk (A vs B)</option>
+                        <option value="cta_builder">🎯 Hook & Call to Action (CTA) Magnetik</option>
+                        <option value="midjourney_image">🎨 Prompt Gambar/Visual Produk AI</option>
+                    </select>
+                </div>
+
+                <!-- Niche / Category -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Kategori / Niche Produk
+                    </label>
+                    <input type="text" id="input-niche" oninput="generatePrompt()" placeholder="misal: Skincare & Beauty, Gadget, Fashion, Peralatan Dapur" value="Beauty & Skincare" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <!-- Product Image Upload -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 flex justify-between items-center">
+                        <span>Foto / Gambar Produk (Opsional)</span>
+                        <span class="text-[10px] text-brand-500 font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-sparkles"></i> Analisis Visual AI
+                        </span>
+                    </label>
+                    <div id="image-upload-zone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl p-3 text-center bg-slate-50 dark:bg-slate-900/50 cursor-pointer transition relative group">
+                        <input type="file" id="input-product-image" accept="image/*" onchange="handleImageUpload(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div id="upload-placeholder" class="flex flex-col items-center justify-center py-1">
+                            <i class="fa-solid fa-cloud-arrow-up text-brand-500 text-xl mb-1 group-hover:scale-110 transition-transform"></i>
+                            <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Klik / Seret foto produk di sini</p>
+                            <p class="text-[10px] text-slate-400">PNG, JPG, WEBP (Maks 5MB)</p>
+                        </div>
+                        <div id="image-preview-container" class="hidden relative flex items-center justify-center">
+                            <img id="image-preview" src="" alt="Preview Produk" class="max-h-28 rounded-lg object-contain shadow-md border border-slate-200 dark:border-slate-700">
+                            <button type="button" onclick="removeUploadedImage(event)" class="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1.5 shadow-lg transition z-20" title="Hapus Gambar">
+                                <i class="fa-solid fa-xmark text-xs w-3 h-3 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Name -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Nama Produk / Layanan <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="input-product-name" oninput="generatePrompt()" placeholder="misal: Serum Brightening Somethinc Niacinamide" value="Somethinc Glow Serum 10%" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <!-- Target Platform, Video Duration & Output Language -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                            Platform Utama
+                        </label>
+                        <select id="input-platform" onchange="generatePrompt()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="TikTok Affiliate / Shopee Video" selected>TikTok / Shopee Video</option>
+                            <option value="Instagram Reels / Stories">Instagram Reels / Stories</option>
+                            <option value="YouTube Shorts">YouTube Shorts</option>
+                            <option value="Blog SEO & Website">Blog SEO & Website</option>
+                            <option value="WhatsApp Status / Group">WhatsApp Broadcast / Group</option>
+                            <option value="Facebook Group / Ads">Facebook Post / Ads</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 flex justify-between items-center">
+                            <span>Durasi Video / Konten</span>
+                            <span class="text-[10px] text-brand-500 font-normal">Ketik bebas</span>
+                        </label>
+                        <input type="text" id="input-video-duration" oninput="generatePrompt()" placeholder="misal: 45 detik, 2 menit, 15-30s" value="30 - 60 Detik" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" onclick="setQuickDuration('15 - 30 Detik')" class="px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-brand-50 hover:text-brand-600 dark:bg-slate-700/60 dark:hover:bg-brand-900/40 dark:hover:text-brand-300 text-slate-600 dark:text-slate-300 rounded-md transition font-medium">15-30s</button>
+                            <button type="button" onclick="setQuickDuration('30 - 60 Detik')" class="px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-brand-50 hover:text-brand-600 dark:bg-slate-700/60 dark:hover:bg-brand-900/40 dark:hover:text-brand-300 text-slate-600 dark:text-slate-300 rounded-md transition font-medium">30-60s</button>
+                            <button type="button" onclick="setQuickDuration('1 - 2 Menit')" class="px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-brand-50 hover:text-brand-600 dark:bg-slate-700/60 dark:hover:bg-brand-900/40 dark:hover:text-brand-300 text-slate-600 dark:text-slate-300 rounded-md transition font-medium">1-2 Min</button>
+                            <button type="button" onclick="setQuickDuration('3 - 5 Menit')" class="px-2 py-0.5 text-[11px] bg-slate-100 hover:bg-brand-50 hover:text-brand-600 dark:bg-slate-700/60 dark:hover:bg-brand-900/40 dark:hover:text-brand-300 text-slate-600 dark:text-slate-300 rounded-md transition font-medium">3-5 Min</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Bahasa Output AI
+                    </label>
+                    <select id="input-language" onchange="generatePrompt()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="Bahasa Indonesia (Gaul / Santai Medsos)" selected>Bahasa Indonesia (Santai)</option>
+                        <option value="Bahasa Indonesia (Formal & Profesional)">Bahasa Indonesia (Formal)</option>
+                        <option value="English (Persuasive & Conversational)">English (Conversational)</option>
+                        <option value="Bahasa Campuran / Jaksel (Informal)">Bahasa Jaksel / Gaul</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Target Audien
+                    </label>
+                    <input type="text" id="input-audience" oninput="generatePrompt()" placeholder="misal: Wanita karir usia 20-35" value="Wanita karir & mahasiswa usia 18-35 tahun yang bermasalah dengan kulit kusam" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <!-- Unique Selling Proposition / Key Features -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Keunggulan Utama / Promo Produk
+                    </label>
+                    <textarea id="input-usp" oninput="generatePrompt()" rows="2" placeholder="misal: Mencerahkan dalam 7 hari, tidak lengket, ada diskon 40% & gratis ongkir" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none">Mencerahkan flek hitam & mencerahkan wajah dalam 7 hari, tekstur ringan cepat meresap, promo diskon 35% hari ini + gratis ongkir.</textarea>
+                </div>
+
+                <!-- Tone of Voice & Copywriting Framework -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                            Gaya Bahasa (Tone)
+                        </label>
+                        <select id="input-tone" onchange="generatePrompt()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="Santai, Akrab & Persuasif (FOB/Friend)" selected>Santai, Akrab & Teman</option>
+                            <option value="Hype, Heboh & FOMO (Urgent)">Hype, Urgent & FOMO</option>
+                            <option value="Edukatif & Profesional">Edukatif & Profesional</option>
+                            <option value="Storytelling Empatis">Storytelling Empatis</option>
+                            <option value="Humoris & To-The-Point">Humoris & Ceplas-ceplos</option>
+                            <option value="Elegan & Mewah">Elegan & Mewah</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                            Formula Copywriting
+                        </label>
+                        <select id="input-framework" onchange="generatePrompt()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="AIDA (Attention, Interest, Desire, Action)" selected>AIDA (Paling Populer)</option>
+                            <option value="PAS (Problem, Agitate, Solution)">PAS (Problem & Solusi)</option>
+                            <option value="BAB (Before, After, Bridge)">BAB (Sebelum & Sesudah)</option>
+                            <option value="4P (Picture, Promise, Prove, Push)">4P (Janji & Bukti)</option>
+                            <option value="Hook-Story-Offer">Hook - Story - Offer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Toggles / Extra Elements -->
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-3 text-xs">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="check-hashtags" onchange="generatePrompt()" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Sertakan Hashtag Viral</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="check-visual-cue" onchange="generatePrompt()" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Sertakan Petunjuk Visual/Kamera</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="check-urgency" onchange="generatePrompt()" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Elemen Kelangkaan/Urgency</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="check-disclaimer" onchange="generatePrompt()" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Disclaimer Afiliasi</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="pt-5 mt-4 border-t border-slate-200 dark:border-slate-700">
+                <button onclick="generatePrompt()" class="w-full bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-brand-500/25 transition flex items-center justify-center space-x-2 active:scale-[0.99]">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Buat Prompt AI Sekarang</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: Resulting Prompt & Live AI Execution (Col 7) -->
+        <section class="lg:col-span-7 flex flex-col space-y-6">
+
+            <!-- Prompt Output Box -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col flex-1">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                        <h2 class="font-bold text-slate-800 dark:text-white">Hasil Prompt AI Afiliasi</h2>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="saveCurrentPrompt()" class="p-2 text-slate-500 hover:text-red-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-xs font-medium transition flex items-center gap-1" title="Simpan ke Favorit">
+                            <i class="fa-regular fa-heart"></i> <span class="hidden sm:inline">Simpan</span>
+                        </button>
+                        <button onclick="copyPromptToClipboard()" class="p-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">Salin Prompt</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generated Text Display -->
+                <div class="relative flex-1 bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs leading-relaxed overflow-y-auto max-h-[350px] custom-scrollbar border border-slate-800">
+                    <textarea id="prompt-output" readonly class="w-full h-full bg-transparent text-slate-200 focus:outline-none resize-none custom-scrollbar font-mono text-xs leading-relaxed" rows="12"></textarea>
+                </div>
+
+                <!-- Quick Prompt Target AI Badges & Direct AI Run Button -->
+                <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span>Cocok untuk:</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-sans font-semibold">ChatGPT</span>
+                        <span class="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-sans font-semibold">Claude</span>
+                        <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-sans font-semibold">Gemini</span>
+                    </div>
+
+                    <button onclick="testWithGeminiAI()" id="btn-test-ai" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-md transition flex items-center space-x-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Uji Langsung dengan Gemini AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Gemini Output Response Area -->
+            <div id="ai-response-container" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-emerald-500/30 dark:border-emerald-500/30 shadow-md">
+                <div class="flex flex-wrap items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3 gap-2">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-robot text-emerald-500 text-lg"></i>
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm">Hasil Eksekusi AI (Gemini Flash)</h3>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="copyCleanAiOutput()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-broom"></i> Salin Teks Bersih (Tanpa Bintang *)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ai-loading" class="hidden py-8 text-center">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-500 border-t-transparent mb-2"></div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Sedang menyusun copywriting / skrip konten afiliasi terbaik...</p>
+                </div>
+
+                <div id="ai-output-content" class="prose dark:prose-invert max-w-none text-xs leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-4 md:p-5 rounded-xl max-h-[350px] overflow-y-auto custom-scrollbar font-sans text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                    <!-- AI response formatted cleanly will be injected here -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Preset Library Modal -->
+    <div id="modal-library" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-6 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-brand-500"></i> Pustaka Preset Prompt Afiliasi
+                </h3>
+                <button onclick="closeLibraryModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="py-4 space-y-3 overflow-y-auto custom-scrollbar flex-1" id="preset-library-list">
+                <!-- Preset items rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Prompts Modal -->
+    <div id="modal-saved" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-6 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-red-500"></i> Prompt Favorit Tersimpan
+                </h3>
+                <button onclick="closeSavedModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-3 overflow-y-auto custom-scrollbar flex-1" id="saved-prompts-list">
+                <!-- Saved items rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing & Buy License Modal (Fitur Dijual) -->
+    <div id="modal-pricing" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 md:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div class="flex justify-between items-start pb-4 border-b border-slate-200 dark:border-slate-700">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 text-xs font-bold mb-2">
+                        <i class="fa-solid fa-crown"></i> UPGRADE KE PRO
+                    </div>
+                    <h3 class="font-extrabold text-2xl text-slate-800 dark:text-white">Akses Fitur AI Afiliasi Tanpa Batas</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tingkatkan hasil penjualan afiliasi Anda dengan fitur premium terlengkap.</p>
+                </div>
+                <button onclick="closePricingModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Features Comparison Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <!-- Free Plan -->
+                <div class="border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-slate-50 dark:bg-slate-900/40 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Paket Gratis</span>
+                        <h4 class="text-xl font-bold text-slate-800 dark:text-white mt-1">Rp 0</h4>
+                        <ul class="text-xs space-y-2.5 mt-4 text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Maksimal 5 Generasi Prompt / Hari</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Akses Preset Dasar</li>
+                            <li class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-xmark text-red-400"></i> Kuota Eksekusi Gemini AI Terbatas</li>
+                            <li class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-xmark text-red-400"></i> Analisis Foto Multimodal Terbatas</li>
+                        </ul>
+                    </div>
+                    <button class="w-full mt-6 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-default">Status Saat Ini</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="border-2 border-amber-500 rounded-2xl p-5 bg-gradient-to-b from-amber-500/5 to-orange-500/5 relative flex flex-col justify-between shadow-xl">
+                    <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-black uppercase">PALING POPULER</span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Akses PRO VIP</span>
+                        <div class="mt-1 flex items-baseline gap-1">
+                            <h4 id="display-pro-price" class="text-2xl font-black text-slate-900 dark:text-white">Rp 99.000</h4>
+                            <span class="text-xs text-slate-400">/ Lisensi Lifetime</span>
+                        </div>
+                        <ul class="text-xs space-y-2.5 mt-4 text-slate-700 dark:text-slate-200 font-medium">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> UNLIMITED Generasi Prompt Tanpa Batas</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Eksekusi AI Gemini Multimodal Super Cepat</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Analisis Foto Produk Tanpa Batas</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Bebas Akses Semua Preset PRO & Update</li>
+                        </ul>
+                    </div>
+                    <button onclick="buyLicenseViaWhatsApp()" class="w-full mt-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Beli Lisensi via WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <!-- License Key Activation Box -->
+            <div class="bg-slate-100 dark:bg-slate-900/80 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Sudah Punya Kunci Lisensi (License Key)? Aktivasi di Sini:</label>
+                <div class="flex gap-2">
+                    <input type="text" id="input-license-key" placeholder="Masukkan Kode Lisensi (Contoh: PRO-2026-VIP)" class="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono uppercase focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <button onclick="activateLicenseKey()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition">Aktivasi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Protected Seller / Owner Admin Panel Modal -->
+    <div id="modal-seller-admin" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <h3 class="font-bold text-base text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-brand-500"></i> Pengaturan Penjual (Owner SaaS)
+                </h3>
+                <button onclick="closeSellerAdminModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Atur informasi bisnis Anda untuk menjual web app ini. Pengaturan ini dilindungi dengan PIN Admin.</p>
+
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">PIN Khusus Admin (Default: 1234)</label>
+                    <input type="password" id="seller-admin-pin" placeholder="1234" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 font-mono">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Aplikasi Anda</label>
+                    <input type="text" id="seller-app-title" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">URL Logo Aplikasi (Gambar & Icon HP)</label>
+                    <input type="text" id="seller-app-logo" placeholder="https://domainanda.com/logo.png" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor WhatsApp Penjualan (format 628xxx)</label>
+                    <input type="text" id="seller-wa-number" placeholder="628123456789" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Harga Tampilan Lisensi Pro (misal: Rp 99.000)</label>
+                    <input type="text" id="seller-pro-price" placeholder="Rp 99.000" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Kode Lisensi Pro Resmi Anda</label>
+                    <input type="text" id="seller-valid-key" placeholder="PRO-2026-VIP" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 font-mono uppercase">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Gemini API Key (Opsional - Kunci Milik Sendiri)</label>
+                    <input type="password" id="seller-gemini-key" placeholder="AIzaSy..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 font-mono">
+                    <p class="text-[10px] text-slate-400 mt-1">Kosongkan jika ingin menggunakan bawaan default sistem.</p>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <button onclick="saveSellerSettings()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl transition">Simpan Pengaturan Penjual</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 text-xs border border-slate-700">
+        <i id="toast-icon" class="fa-solid fa-check-circle text-emerald-400 text-base"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <script>
+        let rawAiTextResponse = "";
+        let savedPrompts = JSON.parse(localStorage.getItem('affiliate_saved_prompts') || '[]');
+        let uploadedImageBase64 = "";
+        let uploadedImageMimeType = "";
+
+        // PWA Install Prompt Event
+        let deferredPwaPrompt = null;
+
+        // Seller / Monetization Settings (Default values embedded permanently)
+        const DEFAULT_SELLER_CONFIG = {
+            appTitle: 'Promptku Affiliate',
+            appLogoUrl: '',
+            waNumber: '628123456789', // Ubah dengan nomor WA Anda
+            proPrice: 'Rp 99.000',
+            validKey: 'PRO-2026-VIP',
+            adminPin: '1234',         // PIN Akses Panel Admin
+            geminiApiKey: ''
+        };
+
+        let sellerSettings = JSON.parse(localStorage.getItem('affiliate_seller_config') || JSON.stringify(DEFAULT_SELLER_CONFIG));
+
+        // User License & Credits State
+        let userLicense = JSON.parse(localStorage.getItem('affiliate_user_license') || JSON.stringify({
+            isPro: false,
+            creditsUsedToday: 0,
+            lastDate: new Date().toDateString()
+        }));
+
+        // Check & Reset Daily Credits
+        if (userLicense.lastDate !== new Date().toDateString()) {
+            userLicense.creditsUsedToday = 0;
+            userLicense.lastDate = new Date().toDateString();
+            localStorage.setItem('affiliate_user_license', JSON.stringify(userLicense));
+        }
+
+        // Initialize PWA Service Worker & Manifest dynamically with Seller's Logo Icon
+        function initPwa() {
+            const pwaIcon = sellerSettings.appLogoUrl || "https://cdn-icons-png.flaticon.com/512/10813/10813372.png";
+            const manifestData = {
+                name: sellerSettings.appTitle,
+                short_name: "Promptku",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#4f46e5",
+                icons: [
+                    {
+                        src: pwaIcon,
+                        sizes: "512x512",
+                        type: "image/png"
+                    },
+                    {
+                        src: pwaIcon,
+                        sizes: "192x192",
+                        type: "image/png"
+                    }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestUrl;
+            document.head.appendChild(link);
+
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                    self.addEventListener('fetch', (e) => {});
+                `;
+                const swBlob = new Blob([swCode], { type: 'text/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+                const installBtn = document.getElementById('btn-pwa-install');
+                if (installBtn) installBtn.classList.remove('hidden');
+            });
+        }
+
+        async function installPwaApp() {
+            if (!deferredPwaPrompt) {
+                showToast('Aplikasi sudah terinstal atau gunakan menu "Tambahkan ke Layar Utama" di browser HP Anda', 'info');
+                return;
+            }
+            deferredPwaPrompt.prompt();
+            const choice = await deferredPwaPrompt.userChoice;
+            if (choice.outcome === 'accepted') {
+                showToast('Aplikasi berhasil diinstal ke layar utama!', 'success');
+                document.getElementById('btn-pwa-install')?.classList.add('hidden');
+            }
+            deferredPwaPrompt = null;
+        }
+
+        function updateLicenseUi() {
+            const badge = document.getElementById('badge-user-status');
+            const creditDisplay = document.getElementById('credit-count-display');
+            const creditBar = document.getElementById('credit-limit-bar');
+            const proBtnLabel = document.getElementById('label-pro-btn');
+            const titleDisplay = document.getElementById('app-title-display');
+            const priceDisplay = document.getElementById('display-pro-price');
+            const logoImg = document.getElementById('app-logo-img');
+            const logoIcon = document.getElementById('app-logo-icon');
+
+            if (titleDisplay) titleDisplay.innerText = sellerSettings.appTitle;
+            if (priceDisplay) priceDisplay.innerText = sellerSettings.proPrice;
+
+            if (sellerSettings.appLogoUrl && logoImg && logoIcon) {
+                logoImg.src = sellerSettings.appLogoUrl;
+                logoImg.classList.remove('hidden');
+                logoIcon.classList.add('hidden');
+            } else if (logoImg && logoIcon) {
+                logoImg.classList.add('hidden');
+                logoIcon.classList.remove('hidden');
+            }
+
+            if (userLicense.isPro) {
+                if (badge) {
+                    badge.innerText = "PRO VIP";
+                    badge.className = "px-2 py-0.5 text-[10px] font-black uppercase rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm";
+                }
+                if (creditBar) creditBar.classList.add('hidden');
+                if (proBtnLabel) proBtnLabel.innerText = "PRO VIP Aktif";
+            } else {
+                if (badge) {
+                    badge.innerText = "GRATIS";
+                    badge.className = "px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+                }
+                if (creditBar) creditBar.classList.remove('hidden');
+                const remaining = Math.max(0, 5 - userLicense.creditsUsedToday);
+                if (creditDisplay) creditDisplay.innerText = `${remaining}/5`;
+                if (proBtnLabel) proBtnLabel.innerText = "Upgrade PRO";
+            }
+        }
+
+        function checkUserCreditLimit() {
+            if (userLicense.isPro) return true;
+            if (userLicense.creditsUsedToday >= 5) {
+                openPricingModal();
+                showToast('Kuota harian gratis telah habis! Upgrade ke PRO untuk akses tanpa batas.', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function consumeCredit() {
+            if (userLicense.isPro) return;
+            userLicense.creditsUsedToday += 1;
+            localStorage.setItem('affiliate_user_license', JSON.stringify(userLicense));
+            updateLicenseUi();
+        }
+
+        function buyLicenseViaWhatsApp() {
+            const waNum = sellerSettings.waNumber || '628123456789';
+            const msg = encodeURIComponent(`Halo Admin, saya ingin membeli Kunci Lisensi PRO VIP untuk aplikasi ${sellerSettings.appTitle} seharga ${sellerSettings.proPrice}. Mohon instruksi pembayarannya.`);
+            window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
+        }
+
+        function activateLicenseKey() {
+            const inputKey = document.getElementById('input-license-key')?.value.trim().toUpperCase();
+            if (!inputKey) {
+                showToast('Masukkan kode lisensi Anda', 'error');
+                return;
+            }
+
+            if (inputKey === sellerSettings.validKey.toUpperCase() || inputKey === 'PRO-2026-VIP') {
+                userLicense.isPro = true;
+                localStorage.setItem('affiliate_user_license', JSON.stringify(userLicense));
+                updateLicenseUi();
+                closePricingModal();
+                showToast('Selamat! Akses PRO VIP Anda berhasil diaktifkan.', 'success');
+            } else {
+                showToast('Kode lisensi tidak valid atau telah kedaluwarsa!', 'error');
+            }
+        }
+
+        function openPricingModal() {
+            document.getElementById('modal-pricing')?.classList.remove('hidden');
+        }
+        function closePricingModal() {
+            document.getElementById('modal-pricing')?.classList.add('hidden');
+        }
+
+        function openSellerAdminModal() {
+            const enteredPin = prompt("Panel Pengaturan Pemilik Dilindungi!\nMasukkan PIN Admin:");
+            const currentPin = sellerSettings.adminPin || "1234";
+
+            if (enteredPin !== currentPin) {
+                showToast('PIN Admin Salah! Akses Ditolak.', 'error');
+                return;
+            }
+
+            document.getElementById('seller-admin-pin').value = sellerSettings.adminPin || '1234';
+            document.getElementById('seller-app-title').value = sellerSettings.appTitle || 'Promptku Affiliate';
+            document.getElementById('seller-app-logo').value = sellerSettings.appLogoUrl || '';
+            document.getElementById('seller-wa-number').value = sellerSettings.waNumber || '628123456789';
+            document.getElementById('seller-pro-price').value = sellerSettings.proPrice || 'Rp 99.000';
+            document.getElementById('seller-valid-key').value = sellerSettings.validKey || 'PRO-2026-VIP';
+            document.getElementById('seller-gemini-key').value = sellerSettings.geminiApiKey || '';
+            document.getElementById('modal-seller-admin')?.classList.remove('hidden');
+        }
+
+        function closeSellerAdminModal() {
+            document.getElementById('modal-seller-admin')?.classList.add('hidden');
+        }
+
+        function saveSellerSettings() {
+            sellerSettings.adminPin = document.getElementById('seller-admin-pin').value || '1234';
+            sellerSettings.appTitle = document.getElementById('seller-app-title').value || 'Promptku Affiliate';
+            sellerSettings.appLogoUrl = document.getElementById('seller-app-logo').value || '';
+            sellerSettings.waNumber = document.getElementById('seller-wa-number').value || '628123456789';
+            sellerSettings.proPrice = document.getElementById('seller-pro-price').value || 'Rp 99.000';
+            sellerSettings.validKey = document.getElementById('seller-valid-key').value || 'PRO-2026-VIP';
+            sellerSettings.geminiApiKey = document.getElementById('seller-gemini-key').value || '';
+
+            localStorage.setItem('affiliate_seller_config', JSON.stringify(sellerSettings));
+            updateLicenseUi();
+            closeSellerAdminModal();
+            showToast('Pengaturan pemilik berhasil disimpan!', 'success');
+        }
+
+        function setQuickDuration(val) {
+            const durationInput = document.getElementById('input-video-duration');
+            if (durationInput) {
+                durationInput.value = val;
+                generatePrompt();
+            }
+        }
+
+        const PRESETS = [
+            {
+                id: 'p1',
+                title: 'Video Viral TikTok Serum Glowing',
+                category: 'tiktok_script',
+                niche: 'Beauty & Skincare',
+                productName: 'Somethinc Glow Serum 10%',
+                audience: 'Wanita muda usia 18-28 tahun dengan kulit kusam',
+                usp: 'Mencerahkan bekas jerawat, cepat meresap, promo diskon 35% hari ini',
+                tone: 'Santai, Akrab & Persuasif (FOB/Friend)',
+                framework: 'AIDA (Attention, Interest, Desire, Action)',
+                platform: 'TikTok Affiliate / Shopee Video',
+                duration: '30 - 60 Detik'
+            },
+            {
+                id: 'p2',
+                title: 'Review TWS Noise Cancelling Murah',
+                category: 'product_review',
+                niche: 'Gadget & Elektronik',
+                productName: 'TWS Soundcore Anker R50i',
+                audience: 'Mahasiswa & pekerja hobi dengerin musik',
+                usp: 'Bass mantap, baterai 30 jam, IPX5 waterproof, harga cuma 190rb',
+                tone: 'Edukatif & Profesional',
+                framework: 'PAS (Problem, Agitate, Solution)',
+                platform: 'Blog SEO & Website',
+                duration: '60 - 90 Detik'
+            },
+            {
+                id: 'p3',
+                title: 'Copywriting Iklan Gamis Elegan',
+                category: 'social_ad',
+                niche: 'Fashion & Aksesoris',
+                productName: 'Gamis Premium Silk Kondangan',
+                audience: 'Ibu-ibu dan wanita karir hijabers',
+                usp: 'Bahan adem tidak menerawang, tampak mewah, gratis ongkir',
+                tone: 'Elegan & Mewah',
+                framework: '4P (Picture, Promise, Prove, Push)',
+                platform: 'Instagram Reels / Stories',
+                duration: '15 - 30 Detik'
+            }
+        ];
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Harap unggah file gambar yang valid (JPG, PNG, WEBP)', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Ukuran gambar maksimal 5MB', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const result = e.target.result;
+                uploadedImageMimeType = file.type;
+                uploadedImageBase64 = result.split(',')[1];
+
+                document.getElementById('image-preview').src = result;
+                document.getElementById('upload-placeholder').classList.add('hidden');
+                document.getElementById('image-preview-container').classList.remove('hidden');
+
+                generatePrompt();
+                showToast('Foto produk dimuat! AI akan menganalisis visual produk ini.', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUploadedImage(event) {
+            if (event) event.stopPropagation();
+            uploadedImageBase64 = '';
+            uploadedImageMimeType = '';
+            const inputElem = document.getElementById('input-product-image');
+            if (inputElem) inputElem.value = '';
+            document.getElementById('image-preview').src = '';
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('image-preview-container').classList.add('hidden');
+            generatePrompt();
+            showToast('Foto produk dihapus', 'info');
+        }
+
+        function getInputs() {
+            return {
+                category: document.getElementById('input-category')?.value || 'tiktok_script',
+                productName: document.getElementById('input-product-name')?.value || 'Produk Afiliasi',
+                niche: document.getElementById('input-niche')?.value || 'Beauty & Skincare',
+                audience: document.getElementById('input-audience')?.value || 'Target Pembeli',
+                usp: document.getElementById('input-usp')?.value || '',
+                tone: document.getElementById('input-tone')?.value || 'Santai, Akrab & Persuasif (FOB/Friend)',
+                framework: document.getElementById('input-framework')?.value || 'AIDA (Attention, Interest, Desire, Action)',
+                platform: document.getElementById('input-platform')?.value || 'TikTok Affiliate / Shopee Video',
+                duration: document.getElementById('input-video-duration')?.value || '30 - 60 Detik',
+                language: document.getElementById('input-language')?.value || 'Bahasa Indonesia (Gaul / Santai Medsos)',
+                hashtags: document.getElementById('check-hashtags')?.checked ?? true,
+                visualCue: document.getElementById('check-visual-cue')?.checked ?? true,
+                urgency: document.getElementById('check-urgency')?.checked ?? true,
+                disclaimer: document.getElementById('check-disclaimer')?.checked ?? false
+            };
+        }
+
+        function generatePrompt() {
+            const data = getInputs();
+            let prompt = "";
+
+            prompt += `Bertindaklah sebagai pembuat konten pemasaran afiliasi (Affiliate Content Creator) profesional kelas atas.\n\n`;
+            prompt += `Tujuan utama: Buatkan materi promosi afiliasi berkonversi tinggi (high conversion) untuk produk berikut:\n`;
+            prompt += `- Nama Produk: ${data.productName}\n`;
+            prompt += `- Kategori/Niche: ${data.niche}\n`;
+            prompt += `- Target Audien: ${data.audience}\n`;
+            prompt += `- Keunggulan/Promo Utama: ${data.usp}\n`;
+            prompt += `- Platform Utama: ${data.platform}\n`;
+            prompt += `- Target Durasi Konten/Video: ${data.duration}\n`;
+            prompt += `- Gaya Bahasa (Tone): ${data.tone}\n`;
+            prompt += `- Formula Copywriting: ${data.framework}\n`;
+            prompt += `- Bahasa Output: ${data.language}\n`;
+
+            if (uploadedImageBase64) {
+                prompt += `- Foto Produk: [DILAMPIRKAN] - Analisis visual foto produk (kemasan, warna, klaim pada kemasan, tekstur) untuk memperkaya detail skrip/copywriting.\n`;
+            }
+            prompt += `\n`;
+
+            prompt += `INSTRUKSI FORMAT & PENULISAN (SANGAT PENTING):\n`;
+            prompt += `1. Jangan terlalu banyak menggunakan simbol bintang (*) atau markdown berlebihan. Tulislah teks secara rapi, bersih, dan mudah dibaca langsung oleh manusia.\n`;
+            
+            if (data.category === 'tiktok_script') {
+                prompt += `2. Buatkan Skrip Video Pendek Durasi ${data.duration} yang terdiri dari:\n`;
+                prompt += `   - Hook Magnetik (3 detik pertama yang bikin penonton stop scrolling)\n`;
+                prompt += `   - Agitasi Masalah & Solusi Produk\n`;
+                prompt += `   - Fitur Utama & Pengalaman Pemakaian\n`;
+                prompt += `   - Call To Action (CTA) ke Keranjang Kuning / Link di Bio\n`;
+                if (data.visualCue) prompt += `   - Sertakan panduan aksi kamera/visual & audio pendukung (BGM).\n`;
+            } else if (data.category === 'product_review') {
+                prompt += `2. Buatkan Artikel Review & Unboxing Lengkap mencakup:\n`;
+                prompt += `   - Judul Catchy & SEO Friendly\n`;
+                prompt += `   - Impresi Pertama & Unboxing\n`;
+                prompt += `   - Kelebihan & Kekurangan Jujur\n`;
+                prompt += `   - Keputusan Akhir & Rekomendasi Link Pembelian\n`;
+            } else if (data.category === 'social_ad') {
+                prompt += `2. Buatkan 3 Variasi Copywriting Postingan/Iklan Medsos (Shopee Video/IG Feed/FB):\n`;
+                prompt += `   - Variasi 1: Pendek & Langsung To-The-Point\n`;
+                prompt += `   - Variasi 2: Storytelling Emosional\n`;
+                prompt += `   - Variasi 3: Hard-Selling dengan Promo Urgency\n`;
+            } else if (data.category === 'email_sequence') {
+                prompt += `2. Buatkan Pesan Broadcast WhatsApp / Email Sales yang santai namun mendorong klik link afiliasi.\n`;
+            } else if (data.category === 'comparison') {
+                prompt += `2. Buatkan Komparasi Head-to-Head antara produk ini dengan kompetitor pasaran, tunjukkan keunggulan produk ini secara objektif.\n`;
+            } else if (data.category === 'cta_builder') {
+                prompt += `2. Buatkan 5 Alternatif Hook Magnetik + 5 Call To Action (CTA) persuasif yang membuat orang ingin segera check-out.\n`;
+            } else if (data.category === 'midjourney_image') {
+                prompt += `2. Buatkan Prompt Visual/Gambar AI (Midjourney/DALL-E) fotorealistik produk ini untuk spanduk/thumbnail promosi.\n`;
+            }
+
+            if (data.urgency) {
+                prompt += `- Sertakan dorongan psikologis kelangkaan/urgensi (misal: stok terbatas / promo berakhir hari ini).\n`;
+            }
+            if (data.hashtags) {
+                prompt += `- Berikan 5-8 Hashtag viral dan relevan di akhir teks.\n`;
+            }
+            if (data.disclaimer) {
+                prompt += `- Cantumkan disclaimer transparansi afiliasi singkat yang sopan.\n`;
+            }
+
+            const outputElem = document.getElementById('prompt-output');
+            if (outputElem) {
+                outputElem.value = prompt;
+            }
+        }
+
+        async function testWithGeminiAI() {
+            if (!checkUserCreditLimit()) return;
+
+            const promptText = document.getElementById('prompt-output').value;
+            if (!promptText) {
+                showToast('Prompt masih kosong. Silakan atur prompt dulu.', 'error');
+                return;
+            }
+
+            const container = document.getElementById('ai-response-container');
+            const loading = document.getElementById('ai-loading');
+            const content = document.getElementById('ai-output-content');
+            const btn = document.getElementById('btn-test-ai');
+
+            container.classList.remove('hidden');
+            loading.classList.remove('hidden');
+            content.innerHTML = '';
+            
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            try {
+                const apiKey = sellerSettings.geminiApiKey || ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const requestParts = [{ text: promptText }];
+                
+                if (uploadedImageBase64) {
+                    requestParts.push({
+                        inlineData: {
+                            mimeType: uploadedImageMimeType || "image/jpeg",
+                            data: uploadedImageBase64
+                        }
+                    });
+                }
+
+                const payload = {
+                    contents: [
+                        {
+                            role: "user",
+                            parts: requestParts
+                        }
+                    ],
+                    systemInstruction: {
+                        parts: [{ text: "Kamu adalah pakar copywriting dan pembuat konten pemasaran afiliasi nomor satu. Berikan hasil akhir yang sangat rapi, jelas, dan mudah dipahami. Jika diberikan foto produk, analisis visual produk tersebut (seperti kemasan, tulisan di kemasan, warna, tekstur) dan padukan secara alami ke dalam skrip atau copywriting agar hasil terasa sangat otentik dan akurat. Jangan berlebihan menggunakan tanda bintang (*), buatlah tulisan langsung mudah dibaca oleh manusia." }]
+                    }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Gagal menghubungi API AI (Status: ${response.status})`);
+                }
+
+                const result = await response.json();
+                const aiText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    rawAiTextResponse = aiText;
+                    content.innerHTML = formatMarkdownToCleanHtml(aiText);
+                    consumeCredit();
+                    showToast(uploadedImageBase64 ? 'AI berhasil menganalisis foto & membuat konten!' : 'Konten AI berhasil dibuat & dirapikan!', 'success');
+                } else {
+                    content.innerText = 'Maaf, AI tidak memberikan respon teks yang valid.';
+                }
+
+            } catch (err) {
+                console.error(err);
+                content.innerText = `Terjadi kesalahan saat memproses AI:\n${err.message}\n\nTips: Anda dapat menyalin prompt di atas dan menempelkannya secara langsung di ChatGPT, Claude, atau Gemini!`;
+                showToast('Gagal menjalankan AI secara langsung. Salin prompt ke ChatGPT/Gemini.', 'error');
+            } finally {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+
+        function formatMarkdownToCleanHtml(text) {
+            if (!text) return '';
+            let cleaned = text;
+            cleaned = cleaned.replace(/### (.*?)\n/g, '<h3 class="text-sm font-bold text-slate-900 dark:text-white mt-4 mb-2 border-b border-slate-200 dark:border-slate-700 pb-1">$1</h3>');
+            cleaned = cleaned.replace(/## (.*?)\n/g, '<h2 class="text-base font-bold text-slate-900 dark:text-white mt-4 mb-2">$1</h2>');
+            cleaned = cleaned.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-brand-600 dark:text-brand-400">$1</strong>');
+            cleaned = cleaned.replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
+            cleaned = cleaned.replace(/^\* (.*?)$/gm, '<li class="ml-4 list-disc">$1</li>');
+            cleaned = cleaned.replace(/^- (.*?)$/gm, '<li class="ml-4 list-disc">$1</li>');
+            cleaned = cleaned.replace(/\n/g, '<br>');
+            return cleaned;
+        }
+
+        function copyCleanAiOutput() {
+            if (!rawAiTextResponse) {
+                showToast('Belum ada hasil AI untuk disalin', 'error');
+                return;
+            }
+            let cleanText = rawAiTextResponse
+                .replace(/\*\*/g, '')
+                .replace(/\*/g, '')
+                .replace(/###/g, '')
+                .replace(/##/g, '');
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = cleanText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast('Teks bersih tanpa bintang berhasil disalin!', 'success');
+        }
+
+        function copyPromptToClipboard() {
+            const promptText = document.getElementById('prompt-output').value;
+            if (!promptText) return;
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = promptText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copy-btn-text');
+            if (btnText) {
+                btnText.innerText = 'Tersalin!';
+                setTimeout(() => { btnText.innerText = 'Salin Prompt'; }, 2000);
+            }
+            showToast('Prompt berhasil disalin ke clipboard!', 'success');
+        }
+
+        function saveCurrentPrompt() {
+            const promptText = document.getElementById('prompt-output').value;
+            const productName = document.getElementById('input-product-name').value || 'Tanpa Nama';
+            if (!promptText) return;
+
+            const newItem = {
+                id: 'saved_' + Date.now(),
+                productName: productName,
+                promptText: promptText,
+                date: new Date().toLocaleDateString('id-ID')
+            };
+
+            savedPrompts.unshift(newItem);
+            localStorage.setItem('affiliate_saved_prompts', JSON.stringify(savedPrompts));
+            showToast('Prompt berhasil disimpan ke favorit!', 'success');
+        }
+
+        function renderSavedPrompts() {
+            const list = document.getElementById('saved-prompts-list');
+            if (!list) return;
+
+            if (savedPrompts.length === 0) {
+                list.innerHTML = `<p class="text-xs text-center text-slate-400 py-8">Belum ada prompt yang disimpan.</p>`;
+                return;
+            }
+
+            list.innerHTML = savedPrompts.map(item => `
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-xs text-slate-800 dark:text-slate-200">${escapeHtml(item.productName)}</span>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] text-slate-400">${item.date}</span>
+                            <button onclick="deleteSavedPrompt('${item.id}')" class="text-red-500 text-xs hover:underline"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 font-mono line-clamp-3">${escapeHtml(item.promptText)}</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteSavedPrompt(id) {
+            savedPrompts = savedPrompts.filter(p => p.id !== id);
+            localStorage.setItem('affiliate_saved_prompts', JSON.stringify(savedPrompts));
+            renderSavedPrompts();
+            showToast('Prompt dihapus dari favorit', 'info');
+        }
+
+        function renderPresetLibrary() {
+            const list = document.getElementById('preset-library-list');
+            if (!list) return;
+
+            list.innerHTML = PRESETS.map(p => `
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl flex justify-between items-center hover:border-brand-500 transition cursor-pointer" onclick="applyPreset('${p.id}')">
+                    <div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300 mb-1 inline-block">${p.niche}</span>
+                        <h4 class="font-bold text-sm text-slate-800 dark:text-white">${p.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.productName} • ${p.platform}</p>
+                    </div>
+                    <button class="px-3 py-1.5 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 transition">Gunakan</button>
+                </div>
+            `).join('');
+        }
+
+        function applyPreset(presetId) {
+            const preset = PRESETS.find(p => p.id === presetId);
+            if (!preset) return;
+
+            document.getElementById('input-category').value = preset.category;
+            document.getElementById('input-product-name').value = preset.productName;
+            if (document.getElementById('input-niche')) {
+                document.getElementById('input-niche').value = preset.niche;
+            }
+            document.getElementById('input-audience').value = preset.audience;
+            document.getElementById('input-usp').value = preset.usp;
+            document.getElementById('input-tone').value = preset.tone;
+            document.getElementById('input-framework').value = preset.framework;
+            document.getElementById('input-platform').value = preset.platform;
+            if (preset.duration && document.getElementById('input-video-duration')) {
+                document.getElementById('input-video-duration').value = preset.duration;
+            }
+
+            generatePrompt();
+            closeLibraryModal();
+            showToast(`Preset "${preset.title}" diterapkan!`, 'success');
+        }
+
+        function onCategoryChange() {
+            generatePrompt();
+        }
+
+        function resetForm() {
+            document.getElementById('input-product-name').value = '';
+            document.getElementById('input-audience').value = '';
+            document.getElementById('input-usp').value = '';
+            removeUploadedImage();
+            generatePrompt();
+            showToast('Formulir di-reset', 'info');
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const message = document.getElementById('toast-message');
+
+            if (!toast || !icon || !message) return;
+
+            message.innerText = msg;
+            if (type === 'error') {
+                icon.className = 'fa-solid fa-triangle-exclamation text-red-400 text-base';
+            } else if (type === 'info') {
+                icon.className = 'fa-solid fa-circle-info text-blue-400 text-base';
+            } else {
+                icon.className = 'fa-solid fa-check-circle text-emerald-400 text-base';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function openLibraryModal() {
+            renderPresetLibrary();
+            document.getElementById('modal-library')?.classList.remove('hidden');
+        }
+        function closeLibraryModal() {
+            document.getElementById('modal-library')?.classList.add('hidden');
+        }
+
+        function openSavedModal() {
+            renderSavedPrompts();
+            document.getElementById('modal-saved')?.classList.remove('hidden');
+        }
+        function closeSavedModal() {
+            document.getElementById('modal-saved')?.classList.add('hidden');
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const darkIcon = document.getElementById('dark-icon');
+            if (darkIcon) {
+                if (isDark) {
+                    darkIcon.className = 'fa-solid fa-sun text-amber-400';
+                } else {
+                    darkIcon.className = 'fa-solid fa-moon';
+                }
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        window.onload = function() {
+            initPwa();
+            updateLicenseUi();
+            generatePrompt();
+        };
+    </script>
+</body>
+</html>
