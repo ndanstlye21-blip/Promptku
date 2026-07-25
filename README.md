@@ -1,0 +1,2 @@
+# Promptku
+Skrip ai affiliate 
